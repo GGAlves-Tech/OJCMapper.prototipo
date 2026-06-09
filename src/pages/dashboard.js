@@ -1,7 +1,10 @@
 import { renderLayout, bindLayout } from '../components/layout.js';
 import { showToast } from '../components/toast.js';
 import { fetchDrives, mapProject, unmapDrive, unmapAll } from '../mocks/api.js';
-import { ONLINE_PROJECTS, GAVETA_PROJECTS } from '../mocks/data.js';
+import { fetchProjects as fetchProjectsApi } from '../mocks/api.js';
+
+let onlineCache = [];
+let gavetaCache = [];
 
 function projectRows(projects) {
   if (!projects.length) {
@@ -25,10 +28,10 @@ export function renderDashboard() {
           <div class="px-6 border-b border-slate-200 bg-slate-50/50">
             <nav class="-mb-px flex space-x-8">
               <button id="tab-online" class="border-blue-500 text-blue-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2">
-                Online <span class="bg-blue-100 text-blue-600 py-0.5 px-2 rounded-full text-xs font-bold">${ONLINE_PROJECTS.length}</span>
+                Online <span id="count-online" class="bg-blue-100 text-blue-600 py-0.5 px-2 rounded-full text-xs font-bold">0</span>
               </button>
               <button id="tab-gaveta" class="border-transparent text-slate-500 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2">
-                Gaveta <span class="bg-slate-100 text-slate-500 py-0.5 px-2 rounded-full text-xs font-bold">${GAVETA_PROJECTS.length}</span>
+                Gaveta <span id="count-gaveta" class="bg-slate-100 text-slate-500 py-0.5 px-2 rounded-full text-xs font-bold">0</span>
               </button>
             </nav>
           </div>
@@ -37,7 +40,9 @@ export function renderDashboard() {
               <thead class="bg-slate-50/50 text-slate-500 font-medium border-b border-slate-200">
                 <tr><th class="px-6 py-3">Nome</th><th class="px-6 py-3">Caminho</th><th class="px-6 py-3 text-right">Ação</th></tr>
               </thead>
-              <tbody id="projects-tbody" class="divide-y divide-slate-100">${projectRows(ONLINE_PROJECTS)}</tbody>
+              <tbody id="projects-tbody" class="divide-y divide-slate-100">
+                <tr><td colspan="3" class="px-6 py-8 text-center text-slate-400 italic">Carregando...</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
@@ -78,6 +83,14 @@ export function bindDashboard() {
   let currentScope = 'online';
   const letterToButton = {};
 
+  async function loadProjectLists() {
+    onlineCache = await fetchProjectsApi('online');
+    gavetaCache = await fetchProjectsApi('gaveta');
+    document.getElementById('count-online').textContent = onlineCache.length;
+    document.getElementById('count-gaveta').textContent = gavetaCache.length;
+    switchTab(currentScope);
+  }
+
   function switchTab(scope) {
     currentScope = scope;
     const online = scope === 'online';
@@ -87,7 +100,7 @@ export function bindDashboard() {
     document.getElementById('tab-gaveta').className = !online
       ? 'border-blue-500 text-blue-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2'
       : 'border-transparent text-slate-500 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2';
-    document.getElementById('projects-tbody').innerHTML = projectRows(online ? ONLINE_PROJECTS : GAVETA_PROJECTS);
+    document.getElementById('projects-tbody').innerHTML = projectRows(online ? onlineCache : gavetaCache);
     bindMapButtons();
     syncButtonsWithDrives();
   }
@@ -206,5 +219,6 @@ export function bindDashboard() {
   });
 
   bindMapButtons();
+  loadProjectLists();
   loadDrives();
 }

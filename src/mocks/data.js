@@ -18,3 +18,21 @@ export const DEMO_USERS = {
   editor: { password: 'editor', role: 'Editor' },
   user: { password: 'user', role: 'Default' },
 };
+
+export const DEFAULT_SETTINGS = {
+  online_path: 'Z:/Online',
+  gaveta_path: 'Y:/Gaveta',
+  av_medias_a_path: 'X:/Media',
+  lista_path: 'W:/Lists',
+  online_gaveta_status: 'ONLINE',
+  log_path: './logs',
+};
+
+export const SETTINGS_LABELS = {
+  online_path: 'Caminho Online',
+  gaveta_path: 'Caminho Gaveta',
+  av_medias_a_path: 'Caminho de Mídias',
+  lista_path: 'Caminho de Listas',
+  online_gaveta_status: 'STATUS (Online/Gaveta)',
+  log_path: 'Diretório de Logs de Auditoria',
+};

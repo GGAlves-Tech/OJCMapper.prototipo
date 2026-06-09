@@ -15,14 +15,28 @@ Abre em `http://localhost:5173` — login de demonstração: **admin / admin**.
 
 Outras credenciais: `editor/editor`, `user/user`.
 
+## Páginas do protótipo
+
+| Tela | Rota | Perfis |
+|------|------|--------|
+| Login | `#/login` | Todos |
+| Conectar | `#/dashboard` | Todos |
+| Deletar | `#/deletar` | Gerente, Editor |
+| Usuários | `#/usuarios` | Gerente, Editor |
+| Configurar | `#/configurar` | Gerente |
+| Relatórios | `#/relatorios` | Gerente, Editor (rota direta) |
+
 ## Funcionalidades simuladas
 
-| Tela | Comportamento |
-|------|---------------|
-| Login | Autenticação local com perfis Gerente, Editor e Default |
-| Conectar | Abas Online/Gaveta, listagem de projetos e mapeamento mock |
-| Unidades Ativas | Tabela com colunas Letra, Caminho e Ação |
-| Deletar / Usuários / Configurar | Placeholders (fluxo completo no app principal) |
+| Recurso | Comportamento |
+|---------|---------------|
+| Login | Credenciais demo: admin/admin, editor/editor, user/user |
+| Mapeamento | Mock com letras F, G, H… e delay ~1 s |
+| Unidades Ativas | Tabela 3 colunas: Letra, Caminho, Ação |
+| Deletar / Engavetar | Atualiza listas mock em memória |
+| Usuários | CRUD simulado + modal criar/editar |
+| Configurações | Formulário editável com persistência em memória |
+| Exportar relatório | Toast de confirmação (TXT simulado) |
 
 O mapeamento simula delay de rede (~1 s) e atribui letras de drive (F:, G:, H:…).
 

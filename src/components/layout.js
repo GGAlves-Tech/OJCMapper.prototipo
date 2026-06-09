@@ -5,7 +5,7 @@ export function renderLayout(contentHtml, activeTab = 'conectar') {
   const tabs = [
     { id: 'conectar', label: 'Conectar', hash: '#/dashboard' },
     { id: 'deletar', label: 'Deletar', hash: '#/deletar', roles: ['Gerente', 'Editor'] },
-    { id: 'usuarios', label: 'Usuários', hash: '#/usuarios', roles: ['Gerente'] },
+    { id: 'usuarios', label: 'Usuários', hash: '#/usuarios', roles: ['Gerente', 'Editor'] },
     { id: 'configurar', label: 'Configurar', hash: '#/configurar', roles: ['Gerente'] },
   ];
 
@@ -63,4 +63,15 @@ export function bindLayout() {
     clearSession();
     location.hash = '#/login';
   });
+}
+
+export function canAccess(route, role) {
+  const rules = {
+    '#/dashboard': () => true,
+    '#/deletar': () => ['Gerente', 'Editor'].includes(role),
+    '#/usuarios': () => ['Gerente', 'Editor'].includes(role),
+    '#/configurar': () => role === 'Gerente',
+    '#/relatorios': () => ['Gerente', 'Editor'].includes(role),
+  };
+  return rules[route]?.() ?? false;
 }
