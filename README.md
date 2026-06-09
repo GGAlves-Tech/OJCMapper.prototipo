@@ -35,6 +35,26 @@ npm run preview
 
 Gera arquivos estáticos em `dist/` para uso offline ou hospedagem.
 
+## Deploy na Vercel
+
+O projeto é **100% estático** (SPA com rotas em hash `#/login`, `#/dashboard`) — não precisa de backend nem variáveis de ambiente.
+
+1. Acesse [vercel.com](https://vercel.com) e importe o repositório `GGAlves-Tech/OJCMapper.prototipo`.
+2. A Vercel detecta **Vite** automaticamente; confirme:
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Install Command:** `npm install`
+3. Clique em **Deploy**.
+
+Também funciona via CLI:
+
+```bash
+npm i -g vercel
+vercel
+```
+
+Após o deploy, acesse a URL gerada (ex.: `https://ojcmapper-prototipo.vercel.app`) e faça login com `admin` / `admin`.
+
 ## Repositório principal
 
 Aplicação completa (Flask, DDD, mapeamento real Windows):
